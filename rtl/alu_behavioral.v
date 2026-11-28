@@ -2,10 +2,10 @@ module alu_behavioral(input [3:0] a,b, input [2:0] op ,output reg [3:0] Cout,out
 
 wire [3:0] wiAnd,wiOr,wiAdd,wiSub;
 //call the previous operation (instantiation)
-bitwise_and ( a,b,wiAnd);
-bitwise_or (a,b,wiOr);
-addition_code (a,b,1'b0,cout_add,wiAdd); // Addition
-subtraction_code (a,b,1'b1,cout_sub,wiSub); // Subtraction
+bitwise_and u_and (a,b,wiAnd);
+bitwise_or u_or (a,b,wiOr);
+addition_code u_add (a,b,1'b0,cout_add,wiAdd); // Addition
+subtraction_code u_sub (a,b,1'b1,cout_sub,wiSub); // Subtraction
 always @(*) begin // @(*) is @(a,b,cin)
     case (op)
             3'b000: Cout = wiSub; // for subtraction
