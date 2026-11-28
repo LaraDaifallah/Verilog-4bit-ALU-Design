@@ -34,7 +34,6 @@ Inputs `a` and `b` are 4-bit values; `op` is a 3-bit selector. Arithmetic result
 | `waveforms/*.vwf` | Saved Quartus waveform files for modules and ALU variants |
 | `quartus/*.qpf` | Original Quartus project metadata |
 | [Project report](docs/project-report.pdf) | Original coursework report |
-| `archive/backups/` | Earlier source versions retained for reference |
 
 Verilog sources are in `rtl/`, Quartus schematics and project metadata in `quartus/`, and saved waveforms in `waveforms/`.
 
@@ -53,6 +52,5 @@ The `.bdf` files can also be opened to inspect the original schematic implementa
 
 Every submodule instance has a name (for example `bitwise_and u_and (...)`), so the design builds in standard simulators, not only in Quartus. Both ALU versions were checked with Icarus Verilog against all 1024 combinations of `a`, `b` and the four opcodes, with no mismatches. Saved waveforms and the report are original project artifacts.
 
-Backup files are historical versions, **not active build inputs**. They include an earlier ALU interface, an earlier default-value expression, an AND module that used OR gates, repeated OR instance names, and an earlier full-adder version. The identical `addition_code.v.bak` and duplicate PDF copy were omitted.
 
 **Author:** Lara Daifallah
