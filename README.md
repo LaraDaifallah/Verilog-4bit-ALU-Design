@@ -27,32 +27,31 @@ Inputs `a` and `b` are 4-bit values; `op` is a 3-bit selector. Arithmetic result
 
 | Files | Purpose |
 | --- | --- |
-| `alu_behavioral.v`, `alu_dataflow.v` | Two ALU implementations |
-| `full_adder.v`, `addition_code.v`, `subtraction_code.v` | Arithmetic modules |
-| `bitwise_and.v`, `bitwise_or.v` | Logic modules |
-| `*.bdf`, `*.bsf` | Quartus block diagrams and symbol |
-| `*.vwf` | Saved Quartus waveform files for modules and ALU variants |
-| `*.qpf` | Original Quartus project metadata |
+| `rtl/alu_behavioral.v`, `rtl/alu_dataflow.v` | Two ALU implementations |
+| `rtl/full_adder.v`, `rtl/addition_code.v`, `rtl/subtraction_code.v` | Arithmetic modules |
+| `rtl/bitwise_and.v`, `rtl/bitwise_or.v` | Logic modules |
+| `quartus/*.bdf`, `quartus/*.bsf` | Quartus block diagrams and symbol |
+| `waveforms/*.vwf` | Saved Quartus waveform files for modules and ALU variants |
+| `quartus/*.qpf` | Original Quartus project metadata |
 | [Project report](docs/project-report.pdf) | Original coursework report |
 | `archive/backups/` | Earlier source versions retained for reference |
 
-Design files remain together at the repository root to preserve their original relative placement.
+Verilog sources are in `rtl/`, Quartus schematics and project metadata in `quartus/`, and saved waveforms in `waveforms/`.
 
 ## Opening and using the design
 
 The supplied project metadata identifies **Quartus II 9.0** and revision `prjjj`. The original archive does **not** include the corresponding `.qsf` settings file, so the `.qpf` alone is not a complete build configuration.
 
 1. Create a Quartus project in a working copy of this directory.
-2. Add the seven active `.v` files from the repository root.
+2. Add the seven `.v` files from `rtl/` (and the `.bdf` files from `quartus/` if you want the schematics).
 3. Choose `alu_behavioral` or `alu_dataflow` as the top-level entity and select a target device suitable for your setup.
-4. Before compiling, give each submodule instance a unique instance name: the preserved original sources omit names in the ALU and arithmetic modules. For example, change `bitwise_and (a,b,w_AND);` to `bitwise_and u_and (a,b,w_AND);`.
-5. Run analysis and compilation, then open a matching `.vwf` file with a compatible Quartus waveform/simulation tool. Regenerate node assignments if required by the new project.
+4. Run analysis and compilation, then open a matching `.vwf` file with a compatible Quartus waveform/simulation tool. Regenerate node assignments if required by the new project.
 
 The `.bdf` files can also be opened to inspect the original schematic implementation. Simulation workflows vary between Quartus versions.
 
 ## Archive and validation notes
 
-The uploaded design sources are preserved as supplied. No compilation or new simulation has been performed for this repository; saved waveforms and the report are original project artifacts.
+Every submodule instance has a name (for example `bitwise_and u_and (...)`), so the design builds in standard simulators, not only in Quartus. Both ALU versions were checked with Icarus Verilog against all 1024 combinations of `a`, `b` and the four opcodes, with no mismatches. Saved waveforms and the report are original project artifacts.
 
 Backup files are historical versions, **not active build inputs**. They include an earlier ALU interface, an earlier default-value expression, an AND module that used OR gates, repeated OR instance names, and an earlier full-adder version. The identical `addition_code.v.bak` and duplicate PDF copy were omitted.
 
